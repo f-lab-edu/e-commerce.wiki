@@ -1,12 +1,162 @@
-<html>
-<body>
-<!--StartFragment--><!DOCTYPE html><h1 cid="n0" mdtype="heading" class="md-end-block md-heading" style="box-sizing: border-box; break-after: avoid-page; break-inside: avoid; orphans: 2; font-size: 2.25em; margin-top: 1rem; margin-bottom: 1rem; position: relative; font-weight: bold; line-height: 1.2; cursor: text; padding-bottom: 0.3em; border-bottom: 1px solid rgb(238, 238, 238); white-space: pre-wrap; color: rgb(51, 51, 51); font-family: &quot;Open Sans&quot;, &quot;Clear Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial;"><span md-inline="plain" class="md-plain md-expand" style="box-sizing: border-box;">공통</span></h1><h3 cid="n186" mdtype="heading" class="md-end-block md-heading" style="box-sizing: border-box; break-after: avoid-page; break-inside: avoid; orphans: 2; font-size: 1.5em; margin-top: 1rem; margin-bottom: 1rem; position: relative; font-weight: bold; line-height: 1.43; cursor: text; white-space: pre-wrap; color: rgb(51, 51, 51); font-family: &quot;Open Sans&quot;, &quot;Clear Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial;"><span md-inline="plain" class="md-plain" style="box-sizing: border-box;">1. RequestQuery</span></h3><figure class="md-table-fig" cid="n187" mdtype="table" style="box-sizing: border-box; margin: 1.2em 0px; overflow-x: auto; max-width: calc(100% + 16px); padding: 0px; cursor: default; color: rgb(51, 51, 51); font-family: &quot;Open Sans&quot;, &quot;Clear Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial;">
+# 공통
 
-이름 | 타입 | 필수 | 설명 | 비고
--- | -- | -- | -- | --
-page | number | X | page 기반 페이징 처리 파라미터 | 최소값 : 0, 최대값 : Integer.MAX_VALUE, 기본값 : 0
-size | number | X | 출력할 아이템 개수 | 최소값 : 1, 최대값 5, 기본값 : 5
+### 1. RequestQuery
 
-</figure><pre mdtype="fences" cid="n414" lang="json" class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" style="box-sizing: border-box; overflow: visible; font-family: var(--monospace); font-size: 0.9em; display: block; break-inside: avoid; text-align: left; white-space: normal; background-image: inherit; background-position: inherit; background-size: inherit; background-repeat: inherit; background-attachment: inherit; background-origin: inherit; background-clip: inherit; background-color: rgb(248, 248, 248); position: relative !important; border: 1px solid rgb(231, 234, 237); border-radius: 3px; padding: 8px 4px 6px; margin-bottom: 15px; margin-top: 15px; width: inherit;"><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;">{</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"address"</span>: {</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"city"</span>: <span class="cm-string" style="box-sizing: border-box; color: rgb(170, 17, 17);">"서울"</span>,</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"street"</span>: <span class="cm-string" style="box-sizing: border-box; color: rgb(170, 17, 17);">"국제로"</span>,</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"zipcode"</span>: <span class="cm-string" style="box-sizing: border-box; color: rgb(170, 17, 17);">"08101"</span></span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp;  }</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;">}</span></pre></li><li class="md-list-item" cid="n415" mdtype="list_item" style="box-sizing: border-box; margin: 0px; position: relative;"><p cid="n417" mdtype="paragraph" class="md-end-block md-p" style="box-sizing: border-box; line-height: inherit; orphans: 4; margin: 0px 0px 0.5rem; white-space: pre-wrap; position: relative;"><span md-inline="plain" class="md-plain" style="box-sizing: border-box;">ResponseBody</span></p><pre mdtype="fences" cid="n418" lang="json" class="md-fences md-end-block ty-contain-cm modeLoaded" spellcheck="false" style="box-sizing: border-box; overflow: visible; font-family: var(--monospace); font-size: 0.9em; display: block; break-inside: avoid; text-align: left; white-space: normal; background-image: inherit; background-position: inherit; background-size: inherit; background-repeat: inherit; background-attachment: inherit; background-origin: inherit; background-clip: inherit; background-color: rgb(248, 248, 248); position: relative !important; border: 1px solid rgb(231, 234, 237); border-radius: 3px; padding: 8px 4px 6px; margin-bottom: 15px; margin-top: 15px; width: inherit;"><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;">{</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"success"</span>: <span class="cm-atom" style="box-sizing: border-box; color: rgb(34, 17, 153);">true</span>,</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"response"</span>: {</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"id"</span>: <span class="cm-string" style="box-sizing: border-box; color: rgb(170, 17, 17);">"${address_id}"</span>,</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"city"</span>: <span class="cm-string" style="box-sizing: border-box; color: rgb(170, 17, 17);">"서울"</span>,</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"street"</span>: <span class="cm-string" style="box-sizing: border-box; color: rgb(170, 17, 17);">"국제로"</span>,</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp; &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"zipcode"</span>: <span class="cm-string" style="box-sizing: border-box; color: rgb(170, 17, 17);">"08101"</span></span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp;  },</span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;"> &nbsp; &nbsp;<span class="cm-string cm-property" style="box-sizing: border-box; color: rgb(0, 0, 0);">"error"</span>: <span class="cm-atom" style="box-sizing: border-box; color: rgb(34, 17, 153);">null</span></span><br><span role="presentation" style="box-sizing: border-box; padding-right: 0.1px;">}</span></pre><p cid="n421" mdtype="paragraph" class="md-end-block md-p" style="box-sizing: border-box; line-height: inherit; orphans: 4; margin: 0.5rem 0px; white-space: pre-wrap; position: relative;"></p></li></ul><h3 cid="n48" mdtype="heading" class="md-end-block md-heading md-focus" style="box-sizing: border-box; break-after: avoid-page; break-inside: avoid; orphans: 2; font-size: 1.5em; margin-top: 1rem; margin-bottom: 1rem; position: relative; font-weight: bold; line-height: 1.43; cursor: text; white-space: pre-wrap; color: rgb(51, 51, 51); font-family: &quot;Open Sans&quot;, &quot;Clear Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial;"><span md-inline="plain" class="md-plain md-expand" style="box-sizing: border-box;">3. 회원 정보 조회</span></h3><ol class="ol-list" cid="n51" mdtype="list" style="box-sizing: border-box; margin: 0.8em 0px 0px; padding-left: 30px; position: relative; color: rgb(51, 51, 51); font-family: &quot;Open Sans&quot;, &quot;Clear Sans&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; font-size: 16px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-style: initial; text-decoration-color: initial;"><li class="md-list-item" cid="n52" mdtype="list_item" style="box-sizing: border-box; margin: 0px; position: relative;"><p cid="n53" mdtype="paragraph" class="md-end-block md-p" style="box-sizing: border-box; line-height: inherit; orphans: 4; margin: 0px 0px 0.5rem; white-space: pre-wrap; position: relative;"><span md-inline="strong" class="" style="box-sizing: border-box;"><strong style="box-sizing: border-box;"><span md-inline="plain" class="md-plain" style="box-sizing: border-box;">나의 포인트</span></strong></span><span md-inline="plain" class="md-plain" style="box-sizing: border-box;"> 메뉴를 선택한다.</span></p></li><li class="md-list-item" cid="n54" mdtype="list_item" style="box-sizing: border-box; margin: 0px; position: relative;"><p cid="n55" mdtype="paragraph" class="md-end-block md-p" style="box-sizing: border-box; line-height: inherit; orphans: 4; margin: 0px 0px 0.5rem; white-space: pre-wrap; position: relative;"><span md-inline="strong" class="" style="box-sizing: border-box;"><strong style="box-sizing: border-box;"><span md-inline="plain" class="md-plain" style="box-sizing: border-box;">주문 / 배송조회</span></strong></span><span md-inline="plain" class="md-plain" style="box-sizing: border-box;"> 메뉴를 선택한다.</span></p></li><li class="md-list-item" cid="n56" mdtype="list_item" style="box-sizing: border-box; margin: 0px; position: relative;"><p cid="n57" mdtype="paragraph" class="md-end-block md-p" style="box-sizing: border-box; line-height: inherit; orphans: 4; margin: 0px 0px 0.5rem; white-space: pre-wrap; position: relative;"><span md-inline="strong" class="" style="box-sizing: border-box;"><strong style="box-sizing: border-box;"><span md-inline="plain" class="md-plain" style="box-sizing: border-box;">취소/반품</span></strong></span><span md-inline="plain" class="md-plain md-expand" style="box-sizing: border-box;"> 메뉴를 선택한다.</span></p></li></ol><!--EndFragment-->
-</body>
-</html>
+| 이름 | 타입   | 필수 | 설명                           | 비고                                               |
+| ---- | ------ | ---- | ------------------------------ | -------------------------------------------------- |
+| page | number | X    | page 기반 페이징 처리 파라미터 | 최소값 : 0, 최대값 : Integer.MAX_VALUE, 기본값 : 0 |
+| size | number | X    | 출력할 아이템 개수             | 최소값 : 1, 최대값 5, 기본값 : 5                   |
+
+### 2. Response Body
+
+| 이름     | 타입    | 필수 | 설명           | 비고 |
+| -------- | ------- | ---- | -------------- | ---- |
+| success  | boolean | O    | 성공 여부      |      |
+| response | object  | O    | 성공 응답 내용 |      |
+| error    | object  | O    | 에러 응답 내용 |      |
+
+
+
+# 회원
+
+### 1. 회원 가입
+
+1. URL : POST /api/v1/user
+
+2. RequestBody
+
+   | 이름     | 타입   | 필수 | 설명     | 비고        |
+   | -------- | ------ | ---- | -------- | ----------- |
+   | email    | string | O    | 이메일   | 중복 X      |
+   | name     | string | O    | 이름     | -           |
+   | password | string | O    | 패스워드 | 암호화 저장 |
+   | address  | object | X    | 주소     | -           |
+
+   ```json
+   {
+       "email": "e-commerce@ecommerce.com",
+       "name": "홍길동",
+       "password": "1234",
+       "address": {
+           "city": "서울",
+           "street": "통일로",
+           "zipcode": "08031"
+       }
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "email": "e-commerce@ecommerce.com",
+           "name": "홍길동"
+       },
+       "error": null
+   }
+   ```
+
+   
+
+
+
+### 2. 회원 정보 수정
+
+#### 2.1 이름 변경
+
+1. URL : POST /api/v1/user/{email}?type=name (수정 필요...)
+
+2. RequestBody
+
+   | 이름 | 타입   | 필수 | 설명 | 비고 |
+   | ---- | ------ | ---- | ---- | ---- |
+   | name | string | O    | 이름 | -    |
+
+   ```json
+   {
+       "name" : "홍길동"
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success" : true,
+       "response" : {
+           "name" : "홍길동"
+       },
+       "error" : null
+   }
+   ```
+
+#### 2.1 비밀번호 변경
+
+1. URL : POST /api/v1/user/{email}?type=password   (수정 필요...)
+
+2. RequestBody
+
+   | 이름     | 타입   | 필수 | 설명     | 비고        |
+   | -------- | ------ | ---- | -------- | ----------- |
+   | password | string | O    | 패스워드 | 암호화 저장 |
+
+   ```json
+   {
+       "password" : "1234"
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success" : true,
+       "response" : null
+       "error" : null
+   }
+   ```
+
+#### 2.3 주소 변경
+
+- URL : PUT /api/v1/user/{email}/address/{address_id}   (수정 필요...)
+
+- RequestBody
+
+  | 이름    | 타입   | 필수 | 설명 | 비고 |
+  | ------- | ------ | ---- | ---- | ---- |
+  | address | object | O    | 주소 |      |
+
+  ```json
+  {
+      "address": {
+          "city": "서울",
+          "street": "국제로",
+          "zipcode": "08101"
+      }
+  }
+  ```
+
+- ResponseBody
+
+  ```json
+  {
+      "success": true,
+      "response": {
+          "id": "${address_id}",
+          "city": "서울",
+          "street": "국제로",
+          "zipcode": "08101"
+      },
+      "error": null
+  }
+  ```
+
+  
+
+### 3. 회원 정보 조회
+
+1. **나의 포인트** 메뉴를 선택한다.
+2. **주문 / 배송조회** 메뉴를 선택한다.
+3. **취소/반품** 메뉴를 선택한다.
