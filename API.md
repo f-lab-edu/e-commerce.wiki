@@ -281,9 +281,11 @@
 
 
 
+
+
 # 카테고리
 
-## 1. 카테고리 등록
+## 1. 카테고리 생성
 
 1. URL : POST /api/v1/category
 
@@ -372,7 +374,7 @@
 
 ## 4. 카테고리 수정
 
-1. URL : POST /api/v1/category/{category_id}
+1. URL : PUT /api/v1/category/{category_id}
 
 2. RequestBody
 
@@ -510,7 +512,7 @@
 
 ## 4. 상품 수정
 
-1. URL : POST /api/v1/product/{product_id}
+1. URL : PUT /api/v1/product/{product_id}
 
 2. RequestBody
 
@@ -542,5 +544,258 @@
    ```
 
 
+
+# 쿠폰 그룹
+
+## 1. 쿠폰 그룹 생성
+
+1. URL : POST /api/v1/coupon-group/{code}
+
+2. RequestBody
+
+   | 이름             | 타입   | 필수 | 설명                         | 비고              |
+   | ---------------- | ------ | ---- | ---------------------------- | ----------------- |
+   | name             | string | O    | 쿠폰명                       |                   |
+   | point            | number | O    | 지급 포인트                  |                   |
+   | published_amount | number | O    | 쿠폰 발행 개수               |                   |
+   | valid_from_dt    | string | O    | 유효기간 시작일 (ISO format) | < 유효기간 종료일 |
+   | valid_to_dt      | string | O    | 유효기간 종료일 (ISO format) | > 유효기간 시작일 |
+
+   
+
+   ```json
+   {
+     "name": "생일 축하 쿠폰",
+     "point": 1000,
+     "published_amount": 100,
+     "valid_from_date": "2022-01-01T00:00:00.000Z",
+     "valid_to_date": "2022-12-31T23:59:59.000Z",
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "code": "BD1000",
+           "name": "생일 축하 쿠폰",
+           "status": "CREATED",
+           "point": 1000,
+           "published_amount": 100,
+           "issued_amount": 0,
+           "valid_from_date": "2022-01-01T00:00:00.000Z",
+           "valid_to_date": "2022-12-31T23:59:59.000Z"
+       },
+       "error": null
+   }
+   ```
+
+
+
+## 2. 쿠폰 그룹 수정
+
+1. URL : PUT /api/v1/coupon-group/{code}
+
+2. RequestBody
+
+   | 이름             | 타입   | 필수 | 설명                         | 비고              |
+   | ---------------- | ------ | ---- | ---------------------------- | ----------------- |
+   | name             | string | O    | 쿠폰명                       |                   |
+   | point            | number | O    | 지급 포인트                  |                   |
+   | published_amount | number | O    | 쿠폰 발행 개수               | > 쿠폰 발급 개수  |
+   | valid_from_dt    | string | O    | 유효기간 시작일 (ISO format) | < 유효기간 종료일 |
+   | valid_to_dt      | string | O    | 유효기간 종료일 (ISO format) | > 유효기간 시작일 |
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "code": "BD1000",
+           "name": "생일 축하 쿠폰",
+           "status": "CREATED",
+           "point": 1000,
+           "published_amount": 300,
+           "issued_amount": 0,
+           "valid_from_date": "2022-01-01T00:00:00.000Z",
+           "valid_to_date": "2022-12-31T23:59:59.000Z"
+       },
+       "error": null
+   }
+   ```
+
+
+
+## 3. 쿠폰 그룹 발행
+
+1. URL : PUT /api/v1/coupon-group/{code}/publish
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "code": "BD1000",
+           "name": "생일 축하 쿠폰",
+           "status": "PUBLISHED",
+           "point": 1000,
+           "published_amount": 300,
+           "issued_amount": 0,
+           "valid_from_date": "2022-01-01T00:00:00.000Z",
+           "valid_to_date": "2022-12-31T23:59:59.000Z"
+       },
+       "error": null
+   }
+   ```
+
+   
+
+## 4. 쿠폰 그룹 비활성화
+
+1. URL : PUT /api/v1/coupon-group/{code}/disable
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "code": "BD1000",
+           "name": "생일 축하 쿠폰",
+           "status": "DISABLED",
+           "point": 1000,
+           "published_amount": 300,
+           "issued_amount": 0,
+           "valid_from_date": "2022-01-01T00:00:00.000Z",
+           "valid_to_date": "2022-12-31T23:59:59.000Z"
+       },
+       "error": null
+   }
+   ```
+
+   
+
+# 쿠폰
+
+## 1. 쿠폰 다운로드
+
+1. URL : POST /api/v1/user/{email}/coupon/{code}/download
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "code": "BD1000",
+           "name": "생일 축하 쿠폰",
+           "amount": 2,
+           "point": 1000,
+           "status": "ISSUED",
+           "used_date": "2022-03-01T00:00:00.000Z",
+           "valid_from_date": "2022-01-01T00:00:00.000Z",
+           "valid_to_date": "2022-12-31T23:59:59.000Z",
+           "member_id": 1
+       },
+       "error": null
+   }
+   ```
+
+   
+
+## 2. 쿠폰 사용
+
+1. URL : PUT /api/v1/user/{email}/coupon/{code}/use
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "code": "BD1000",
+           "name": "생일 축하 쿠폰",
+           "amount": 2,
+           "point": 1000,
+           "status": "USED",
+           "used_date": "2022-03-01T00:00:00.000Z",
+           "valid_from_date": "2022-01-01T00:00:00.000Z",
+           "valid_to_date": "2022-12-31T23:59:59.000Z",
+           "member_id": 1
+       },
+       "error": null
+   }
+   ```
+
+
+
+## 3. 보유 쿠폰 전체 조회
+
+1. URL : PUT /api/v1/user/{email}/coupon?page=0&size=5
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": [
+           {
+               "id": 1,
+               "code": "BD1000",
+               "name": "생일 축하 쿠폰",
+               "amount": 2,
+               "point" : 1000,
+               "status": "ISSUED",
+               "used_date": null,
+               "valid_from_date": "2022-01-01T00:00:00.000Z",
+               "valid_to_date": "2022-12-31T23:59:59.000Z",
+               "member_id": 1
+           },
+           {
+               "id": 2,
+               "code": "WC1000",
+               "name": "방문 기념 쿠폰",
+               "amount": 1,
+               "point" : 2000,
+               "status": "ISSUED",
+               "used_date": null,
+               "valid_from_date": "2022-01-01T00:00:00.000Z",
+               "valid_to_date": "2022-12-31T23:59:59.000Z",
+               "member_id": 1
+           }
+       ],
+       "error": null
+   }
+   ```
 
    
