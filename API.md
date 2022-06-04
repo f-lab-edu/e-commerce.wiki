@@ -251,29 +251,29 @@
    | price       | number | O    | 주문 금액      | 상품 주문 수량 x 상품 개별 금액 |
 
    ```json
-   {
-       "success": true,
-       "response": {
-           "code": "20220603AAA001",
-           "description": "위니아딤채 공기방울 세탁기",
-           "payment_price": 429000,
-           "status": "order",
-           "products": [
-               {
-                   "name": "위니아딤채 공기방울 세탁기",
-           		"description": "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
-                   "amount": 1,
-                   "price": 200000
-               },
-               {
-                   "name": "삼성 비스포크 무선 청소기",
-                   "description": "[혜택가58만원대]삼성 비스포크 무선청소기 VS20A957D2B 청정스테이션 일체형 미드나잇블루",
-                   "amount": 1,
-                   "price": 229000
-               }
-           ]
-       }
-   }
+{
+    "success": true,
+    "response": {
+        "code": "20220603AAA001",
+        "description": "위니아딤채 공기방울 세탁기",
+        "payment_price": 429000,
+        "status": "order",
+        "products": [
+            {
+                "name": "위니아딤채 공기방울 세탁기",
+        		"description": "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
+                "amount": 1,
+                "price": 200000
+            },
+            {
+                "name": "삼성 비스포크 무선 청소기",
+                "description": "[혜택가58만원대]삼성 비스포크 무선청소기 VS20A957D2B 청정스테이션 일체형 미드나잇블루",
+                "amount": 1,
+                "price": 229000
+            }
+        ]
+    }
+}
    ```
 
    
