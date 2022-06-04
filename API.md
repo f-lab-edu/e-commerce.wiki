@@ -19,7 +19,7 @@
 
 # 회원
 
-### 1. 회원 가입
+## 1. 회원 가입
 
 1. URL : POST /api/v1/user
 
@@ -62,9 +62,9 @@
 
 
 
-### 2. 회원 정보 수정
+## 2. 회원 정보 수정
 
-#### 2.1 이름 변경
+### 2.1 이름 변경
 
 1. URL : POST /api/v1/user/{email}?type=name (수정 필요...)
 
@@ -92,7 +92,7 @@
    }
    ```
 
-#### 2.1 비밀번호 변경
+### 2.1 비밀번호 변경
 
 1. URL : POST /api/v1/user/{email}?type=password   (수정 필요...)
 
@@ -118,7 +118,7 @@
    }
    ```
 
-#### 2.3 주소 변경
+### 2.3 주소 변경
 
 - URL : PUT /api/v1/user/{email}/address/{address_id}   (수정 필요...)
 
@@ -155,9 +155,9 @@
 
   
 
-### 3. 회원 정보 조회
+## 3. 회원 정보 조회
 
-#### 3.1 회원 포인트 조회
+### 3.1 회원 포인트 조회
 
 1. URL : GET /api/v1/user/{email}/point
 
@@ -177,7 +177,7 @@
    }
    ```
 
-#### 3.2 주문 조회
+### 3.2 주문 조회
 
 1. URL : GET /api/v1/user/{email}/order?page=0&size=5
 
@@ -221,7 +221,7 @@
    }
    ```
 
-#### 3.3 주문 상세 조회
+### 3.3 주문 상세 조회
 
 1. URL : GET /api/v1/user/{email}/order/{code}?page=0&size=5
 
