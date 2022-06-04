@@ -157,6 +157,123 @@
 
 ### 3. 회원 정보 조회
 
-1. **나의 포인트** 메뉴를 선택한다.
-2. **주문 / 배송조회** 메뉴를 선택한다.
-3. **취소/반품** 메뉴를 선택한다.
+#### 3.1 회원 포인트 조회
+
+1. URL : GET /api/v1/user/{email}/point
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success" : true,
+       "response" : {
+       	"point" : 1200
+       }
+       "error" : null
+   }
+   ```
+
+#### 3.2 주문 조회
+
+1. URL : GET /api/v1/user/{email}/order?page=0&size=5
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   | 이름          | 타입   | 필수 | 설명      | 비고 |
+   | ------------- | :----- | ---- | --------- | ---- |
+   | code          | string | O    | 주문 코드 |      |
+   | description   | string | O    | 주문 설명 |      |
+   | payment_price | number | O    | 결제 금액 |      |
+   | status        | string | O    | 주문 상태 |      |
+
+   ```json
+   {
+       "success": true,
+       "response": [
+           {
+               "code": "20220603AAA001",
+               "description": "위니아딤채 공기방울 세탁기",
+               "payment_price": 429000,
+               "status": "order"
+           },
+           {
+               "code": "20220604BBB001",
+               "description": "가그린 구강청결제",
+               "payment_price": 15900,
+               "status": "order"
+           },
+           {
+               "code": "20220604CCC001",
+               "description": "LG 17평 칸 멀티에어컨",
+               "payment_price": 1491000,
+               "status": "order"
+           }
+       ],
+       "error": null
+   }
+   ```
+
+#### 3.3 주문 상세 조회
+
+1. URL : GET /api/v1/user/{email}/order/{code}?page=0&size=5
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   3.1) reponse
+
+   | 이름          | 타입   | 필수 | 설명           | 비고  |
+   | ------------- | :----- | ---- | -------------- | ----- |
+   | code          | string | O    | 주문 코드      |       |
+   | description   | string | O    | 주문 설명      |       |
+   | payment_price | number | O    | 결제 금액      |       |
+   | status        | string | O    | 주문 상태      |       |
+   | products      | object | O    | 주문 상품 정보 | 1~n건 |
+
+   3.2) products
+
+   | 이름        | 타입   | 필수 | 설명           | 비고                            |
+   | ----------- | ------ | ---- | -------------- | ------------------------------- |
+   | name        | string | O    | 상품 이름      |                                 |
+   | description | string | O    | 상품 설명      |                                 |
+   | amount      | number | O    | 상품 주문 수량 |                                 |
+   | price       | number | O    | 주문 금액      | 상품 주문 수량 x 상품 개별 금액 |
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "code": "20220603AAA001",
+           "description": "위니아딤채 공기방울 세탁기",
+           "payment_price": 429000,
+           "status": "order",
+           "products": [
+               {
+                   "name": "위니아딤채 공기방울 세탁기",
+           		"description": "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
+                   "amount": 1,
+                   "price": 200000
+               },
+               {
+                   "name": "삼성 비스포크 무선 청소기",
+                   "description": "[혜택가58만원대]삼성 비스포크 무선청소기 VS20A957D2B 청정스테이션 일체형 미드나잇블루",
+                   "amount": 1,
+                   "price": 229000
+               }
+           ]
+       }
+   }
+   ```
+
+   
