@@ -279,4 +279,268 @@
    }
    ```
 
+
+
+# 카테고리
+
+## 1. 카테고리 등록
+
+1. URL : POST /api/v1/category
+
+2. RequestBody
+
+   | 이름      | 타입   | 필수 | 설명             | 비고 |
+   | --------- | ------ | ---- | ---------------- | ---- |
+   | name      | string | O    | 카테고리 이름    |      |
+   | parent_id | string | X    | 상위 카테고리 ID |      |
+
+   ```json
+   {
+       "name" : "육류",
+       "parent_id" : 2
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 3,
+           "name": "육류",
+           "parent_id": 2
+       },
+       "error": null
+   }
+   ```
+
+
+
+## 2. 카테고리 조회
+
+1. URL : GET /api/v1/category/{category_id}
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 3,
+           "name": "육류",
+           "parent_id": 2
+       },
+       "error": null
+   }
+   ```
+
+   
+
+## 3. 카테고리 전체 조회
+
+1. URL : GET /api/v1/category?page=0&size=5
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": [
+           {
+               "id": 2,
+               "name": "식품",
+               "parent_id": null
+           },
+           {
+               "id": 3,
+               "name": "육류",
+               "parent_id": 2
+           }
+       ],
+       "error": null
+   }
+   ```
+
+## 4. 카테고리 수정
+
+1. URL : POST /api/v1/category/{category_id}
+
+2. RequestBody
+
+   ```json
+   {
+       "name": "육류(가공)",
+       "parent_id": 2
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 3,
+           "name": "육류(가공)",
+           "parent_id": 2
+       },
+       "error": null
+   }
+   ```
+
+   
+
+# 상품
+
+## 1. 상품 등록
+
+1. URL : POST /api/v1/product
+
+2. RequestBody
+
+   | 이름           | 타입   | 필수 | 설명      | 비고 |
+   | -------------- | ------ | ---- | --------- | ---- |
+   | name           | string | O    | 상품 이름 |      |
+   | description    | string | O    | 상품 설명 |      |
+   | unit_price     | number | O    | 상품 가격 |      |
+   | stock_quantity | number | O    | 재고 수량 |      |
+   | category_id    | number | X    | 카테고리  |      |
+
+   ```json
+   {
+       "name" : "위니아딤채 공기방울 세탁기",
+       "description" : "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
+       "unit_price" : 200000,
+       "stock_quantity" : 100,
+       "category_id" : 4
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "name": "위니아딤채 공기방울 세탁기",
+           "description": "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
+           "unit_price": 200000,
+           "stock_quantity": 100,
+           "category_id" : 4
+       },
+       "error": null
+   }
+   ```
+
+
+
+## 2. 상품 조회
+
+1. URL : GET /api/v1/product/{product_id}
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "name": "위니아딤채 공기방울 세탁기",
+           "description": "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
+           "unit_price": 200000,
+           "stock_quantity": 100,
+           "category_id" : 4
+       },
+       "error": null
+   }
+   ```
+
+
+
+## 3. 상품 전체 조회
+
+1. URL : GET /api/v1/product?page=0&size=5
+
+2. RequestBody
+
+   - 없음
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": [
+           {
+               "id" : 1,
+               "name" : "위니아딤채 공기방울 세탁기",
+               "description" : "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
+               "unit_price" : 200000,
+               "stock_quantity" : 100,
+               "category_id" : 4
+           },
+           {
+               "id" : 2,
+               "name" : "삼성 비스포크 무선 청소기",
+               "description" : "[혜택가58만원대]삼성 비스포크 무선청소기 VS20A957D2B 청정스테이션 일체형 미드나잇블루",
+               "unit_price" : 229000,
+               "stock_quantity" : 50,
+               "category_id" : 4
+           }        
+       ],
+       "error": null
+   }
+   ```
+
+
+
+## 4. 상품 수정
+
+1. URL : POST /api/v1/product/{product_id}
+
+2. RequestBody
+
+   ```json
+   {
+       "name" : "위니아딤채 공기방울 세탁기",
+       "description" : "위니아 공기방울 드럼 세탁기 가정용",
+       "unit_price" : 150000,
+       "stock_quantity" : 40,
+       "category_id" : 4
+   }
+   ```
+
+3. ResponseBody
+
+   ```json
+   {
+       "success": true,
+       "response": {
+           "id": 1,
+           "name": "위니아딤채 공기방울 세탁기",
+           "description": "위니아 공기방울 드럼 세탁기 가정용",
+           "unit_price": 150000,
+           "stock_quantity": 40,
+           "category_id" : 4
+       },
+       "error": null
+   }
+   ```
+
+
+
    
