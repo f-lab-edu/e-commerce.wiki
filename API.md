@@ -245,7 +245,7 @@
 
    | 이름        | 타입   | 필수 | 설명           | 비고                            |
    | ----------- | ------ | ---- | -------------- | ------------------------------- |
-   | id          | string | O    | 상품 ID        |                                 |
+   | id          | number| O    | 상품 ID        |                                 |
    | name        | string | O    | 상품 이름      |                                 |
    | description | string | O    | 상품 설명      |                                 |
    | amount      | number | O    | 상품 주문 수량 |                                 |
@@ -261,14 +261,14 @@
            "status": "order",
            "products": [
                {
-                   "id" : "MCS01",
+                   "id" : 1,
                    "name": "위니아딤채 공기방울 세탁기",
                    "description": "위니아 공기방울 드럼 세탁기 EWD12GEW 12kg 이불빨래 중형 가정용 원룸 기숙사 세탁기",
                    "amount": 1,
                    "price": 200000
                },
                {
-                   "id" : "AMD01",
+                   "id" : 2,
                    "name": "삼성 비스포크 무선 청소기",
                    "description": "[혜택가58만원대]삼성 비스포크 무선청소기 VS20A957D2B 청정스테이션 일체형 미드나잇블루",
                    "amount": 1,
